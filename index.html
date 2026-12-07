@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google Analytics: Measurement ID is read from .env by analytics.php -->
+    <script>
+      // Load analytics only on a real web server (not file:// and not localhost)
+      (function () {
+        var l = location;
+        if ((l.protocol === "http:" || l.protocol === "https:") && l.hostname !== "localhost" && l.hostname !== "127.0.0.1") {
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "analytics.php";
+          document.head.appendChild(s);
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var p = localStorage.getItem("theme") || "dark";
+          var d = p === "dark" || (p === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Md Abu Bakar Siddique | Portfolio</title>
+    <meta name="description" content="Portfolio of Md Abu Bakar Siddique, Software Quality Assurance Engineer at EWN Bangladesh Ltd: manual, API and regression testing, QA projects, machine learning research and robotics." />
+    <meta name="author" content="Md Abu Bakar Siddique" />
+    <meta name="theme-color" content="#4a5568" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Md Abu Bakar Siddique | Portfolio" />
+    <meta property="og:description" content="Software Quality Assurance Engineer: QA projects, research, robotics competitions and volunteering." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" href="assets/abs.png" />
+
+    <link rel="stylesheet" href="styles.css?v=20261110" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <img src="assets/abs.png" alt="abs logo" />
+        </a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#activities">Activities</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="nav-theme"><button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode">
+          <span class="knob" aria-hidden="true">
+            <svg class="i-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </span>
+        </button>
+          </li>
+        </ul>
+        <button type="button" class="theme-switch nav-switch-desktop" role="switch" aria-checked="false" aria-label="Dark mode">
+          <span class="knob" aria-hidden="true">
+            <svg class="i-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </span>
+        </button>
+        <a href="#contact" class="btn btn-primary nav-cta">Hire Me</a>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+      <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <!--<div class="hero-badge">
+              <span class="badge-dot"></span>
+              <span class="mono">status --available-for-hire</span>
+            </div>-->
+            <p class="hero-eyebrow">Hi, I am</p>
+            <h1 class="hero-title">MD ABU BAKAR<br /><span class="gradient-text">SIDDIQUE</span></h1>
+            <p class="hero-subtitle typewriter" aria-label="Software Engineer, QA and Tech Enthusiast"><span class="tw-text" id="twText" aria-hidden="true">Software Engineer, QA and Tech Enthusiast</span><span class="tw-caret" aria-hidden="true"></span></p>
+            <p class="hero-description" style="text-align: justify;">
+              Passionate about ensuring software quality and delivering reliable, user-friendly digital experiences. Currently gaining hands-on experience in software testing, bug reporting, smoke testing, and quality assurance, while continuously developing my skills in manual and automated testing.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">
+                <span>Get In Touch</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a
+                href="assets/Resume%20of%20Md%20Abu%20Bakar%20Siddique.pdf"
+                class="btn btn-primary"
+                id="viewCVBtn"
+                target="_blank"
+                rel="noopener"
+              >
+                <i class="fa-solid fa-eye"></i>
+                View CV
+              </a>
+            </div>
+            <div class="hero-social">
+              <a href="https://linkedin.com/in/siddique0203" target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="mailto:siddique0203@gmail.com" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+              </a>
+              <a href="https://github.com/siddique0203" target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="https://wa.me/8801756736045" target="_blank" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+              </a>
+              <a href="https://www.facebook.com/mdabubakar.siddique.1614" target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+            </div>
+
+           
+          </div>
+          <div class="hero-visual">
+            <div class="profile-card">
+                <div class="profile-image">
+                    <img src="assets/hero-photo-final.jpg" alt="MD Abu Bakar Siddique" />
+                    <div class="profile-ring"></div>
+                    <div class="profile-ring-2"></div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get to know me</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+        <div class="about-content">
+          <div class="about-image">
+            <img src="assets/about-photo.jpg" alt="MD Abu Bakar Siddique portrait" />
+            <div class="about-ring"></div>
+          </div>
+          <div class="about-text" style="text-align: justify;">
+            <p>
+              I am a Computer Science & Engineering graduate from AIUB and currently working as a Software Quality Assurance Engineer at EWN Bangladesh Ltd. I am passionate about software quality assurance, problem-solving, and building reliable, user-focused software solutions.
+            </p>
+            <p>
+              I have hands-on experience in manual testing, test case design, bug reporting, smoke testing, API testing, and basic test automation. I am familiar with the Software Development Life Cycle (SDLC) and Software Testing Life Cycle (STLC), including requirements analysis, test planning, test execution, defect reporting, retesting, and regression testing.
+            </p>
+            <p>
+              My technical background includes C#, Java, Python, JavaScript, PHP, SQL, ASP.NET Core, HTML, and CSS. I also have experience working with tools and technologies such as Selenium WebDriver, Postman, GitHub, Jira, SQL Server, and MySQL.
+            </p>
+            <p>
+              I enjoy analyzing complex problems, identifying issues, and contributing to effective solutions. As a collaborative and detail-oriented individual, I value clear communication, proper documentation, continuous learning, and delivering high-quality software. My goal is to continue growing as a Software Quality Assurance Engineer while expanding my knowledge of software development, testing methodologies, and modern technologies.            </p>
+
+          </div>
+        </div>
+        <div class="tech-marquee">
+          <h3 class="tech-title">Tools &amp; technologies</h3>
+          <div class="marquee" role="group" aria-label="Technologies I work with, grouped as programming languages, software development, software testing and robotics. Hover to pause.">
+            <ul class="marquee-track"><li><span class="tech-tile"><img src="assets/skills/python.svg" alt="" width="34" height="34" /></span><span class="tech-name">Python</span></li><li><span class="tech-tile"><img src="assets/skills/c.svg" alt="" width="34" height="34" /></span><span class="tech-name">C</span></li><li><span class="tech-tile"><img src="assets/skills/cplusplus.svg" alt="" width="34" height="34" /></span><span class="tech-name">C++</span></li><li><span class="tech-tile"><img src="assets/skills/csharp.svg" alt="" width="34" height="34" /></span><span class="tech-name">C#</span></li><li><span class="tech-tile"><img src="assets/skills/java.svg" alt="" width="34" height="34" /></span><span class="tech-name">Java</span></li><li><span class="tech-tile"><img src="assets/skills/javascript.svg" alt="" width="34" height="34" /></span><span class="tech-name">JavaScript</span></li><li><span class="tech-tile"><img src="assets/skills/html5.svg" alt="" width="34" height="34" /></span><span class="tech-name">HTML5</span></li><li><span class="tech-tile"><img src="assets/skills/css3.svg" alt="" width="34" height="34" /></span><span class="tech-name">CSS3</span></li><li><span class="tech-tile"><img src="assets/skills/dotnet.svg" alt="" width="34" height="34" /></span><span class="tech-name">.NET</span></li><li><span class="tech-tile"><img src="assets/skills/bootstrap.svg" alt="" width="34" height="34" /></span><span class="tech-name">Bootstrap</span></li><li><span class="tech-tile"><img src="assets/skills/sqlserver.svg" alt="" width="34" height="34" /></span><span class="tech-name">SQL Server</span></li><li><span class="tech-tile"><img src="assets/skills/mysql.svg" alt="" width="34" height="34" /></span><span class="tech-name">MySQL</span></li><li><span class="tech-tile"><img src="assets/skills/streamlit.svg" alt="" width="34" height="34" /></span><span class="tech-name">Streamlit</span></li><li><span class="tech-tile"><img src="assets/skills/scikitlearn.svg" alt="" width="34" height="34" /></span><span class="tech-name">scikit-learn</span></li><li><span class="tech-tile"><img src="assets/skills/git.svg" alt="" width="34" height="34" /></span><span class="tech-name">Git</span></li><li><span class="tech-tile"><img src="assets/skills/github.svg" alt="" width="34" height="34" /></span><span class="tech-name">GitHub</span></li><li><span class="tech-tile"><img src="assets/skills/drawio.svg" alt="" width="34" height="34" /></span><span class="tech-name">draw.io</span></li><li><span class="tech-tile"><img src="assets/skills/jira.svg" alt="" width="34" height="34" /></span><span class="tech-name">Jira</span></li><li><span class="tech-tile"><img src="assets/skills/postman.svg" alt="" width="34" height="34" /></span><span class="tech-name">Postman</span></li><li><span class="tech-tile"><img src="assets/skills/selenium.svg" alt="" width="34" height="34" /></span><span class="tech-name">Selenium</span></li><li><span class="tech-tile"><img src="assets/skills/playwright.svg" alt="" width="34" height="34" /></span><span class="tech-name">Playwright</span></li><li><span class="tech-tile"><img src="assets/skills/arduino.svg" alt="" width="34" height="34" /></span><span class="tech-name">Arduino</span></li><li><span class="tech-tile"><img src="assets/skills/esp32.svg" alt="" width="34" height="34" /></span><span class="tech-name">ESP32</span></li></ul>
+            <ul class="marquee-track" aria-hidden="true"><li><span class="tech-tile"><img src="assets/skills/python.svg" alt="" width="34" height="34" /></span><span class="tech-name">Python</span></li><li><span class="tech-tile"><img src="assets/skills/c.svg" alt="" width="34" height="34" /></span><span class="tech-name">C</span></li><li><span class="tech-tile"><img src="assets/skills/cplusplus.svg" alt="" width="34" height="34" /></span><span class="tech-name">C++</span></li><li><span class="tech-tile"><img src="assets/skills/csharp.svg" alt="" width="34" height="34" /></span><span class="tech-name">C#</span></li><li><span class="tech-tile"><img src="assets/skills/java.svg" alt="" width="34" height="34" /></span><span class="tech-name">Java</span></li><li><span class="tech-tile"><img src="assets/skills/javascript.svg" alt="" width="34" height="34" /></span><span class="tech-name">JavaScript</span></li><li><span class="tech-tile"><img src="assets/skills/html5.svg" alt="" width="34" height="34" /></span><span class="tech-name">HTML5</span></li><li><span class="tech-tile"><img src="assets/skills/css3.svg" alt="" width="34" height="34" /></span><span class="tech-name">CSS3</span></li><li><span class="tech-tile"><img src="assets/skills/dotnet.svg" alt="" width="34" height="34" /></span><span class="tech-name">.NET</span></li><li><span class="tech-tile"><img src="assets/skills/bootstrap.svg" alt="" width="34" height="34" /></span><span class="tech-name">Bootstrap</span></li><li><span class="tech-tile"><img src="assets/skills/sqlserver.svg" alt="" width="34" height="34" /></span><span class="tech-name">SQL Server</span></li><li><span class="tech-tile"><img src="assets/skills/mysql.svg" alt="" width="34" height="34" /></span><span class="tech-name">MySQL</span></li><li><span class="tech-tile"><img src="assets/skills/streamlit.svg" alt="" width="34" height="34" /></span><span class="tech-name">Streamlit</span></li><li><span class="tech-tile"><img src="assets/skills/scikitlearn.svg" alt="" width="34" height="34" /></span><span class="tech-name">scikit-learn</span></li><li><span class="tech-tile"><img src="assets/skills/git.svg" alt="" width="34" height="34" /></span><span class="tech-name">Git</span></li><li><span class="tech-tile"><img src="assets/skills/github.svg" alt="" width="34" height="34" /></span><span class="tech-name">GitHub</span></li><li><span class="tech-tile"><img src="assets/skills/drawio.svg" alt="" width="34" height="34" /></span><span class="tech-name">draw.io</span></li><li><span class="tech-tile"><img src="assets/skills/jira.svg" alt="" width="34" height="34" /></span><span class="tech-name">Jira</span></li><li><span class="tech-tile"><img src="assets/skills/postman.svg" alt="" width="34" height="34" /></span><span class="tech-name">Postman</span></li><li><span class="tech-tile"><img src="assets/skills/selenium.svg" alt="" width="34" height="34" /></span><span class="tech-name">Selenium</span></li><li><span class="tech-tile"><img src="assets/skills/playwright.svg" alt="" width="34" height="34" /></span><span class="tech-name">Playwright</span></li><li><span class="tech-tile"><img src="assets/skills/arduino.svg" alt="" width="34" height="34" /></span><span class="tech-name">Arduino</span></li><li><span class="tech-tile"><img src="assets/skills/esp32.svg" alt="" width="34" height="34" /></span><span class="tech-name">ESP32</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Where I've worked</span>
+          <h2 class="section-title">Experience</h2>
+          <p class="section-subtitle">From Support &amp; QA Intern to Software Quality Assurance Engineer</p>
+        </div>
+
+        <ul class="xp-summary" aria-label="Experience at a glance">
+          <li><strong>2</strong><span>roles at EWN Bangladesh Ltd.</span></li>
+          <li><strong>6</strong><span>projects worked on</span></li>
+          <li class="xp-counter" data-start="2026-07-19T00:00:00">
+            <span class="xp-counter-label">Time in the industry</span>
+            <div class="xp-clock" role="timer" aria-label="Professional experience since 19 July 2026">
+              <span class="xp-unit"><b data-u="y">0</b><i>years</i></span>
+              <span class="xp-unit"><b data-u="m">0</b><i>months</i></span>
+              <span class="xp-unit"><b data-u="d">0</b><i>days</i></span>
+              <span class="xp-hms" aria-hidden="true"><b data-u="h">00</b>:<b data-u="i">00</b>:<b data-u="s">00</b></span>
+            </div>
+          </li>
+        </ul>
+
+        <ol class="xp-timeline">
+          <!-- Current Position -->
+          <li class="xp-item is-current">
+            <div class="xp-when">
+              <span class="xp-now"><span class="xp-dot" aria-hidden="true"></span>Current</span>
+              <span class="xp-range"><time datetime="2026-12">December 2026</time> <span class="xp-to">to</span> Present</span>
+            </div>
+            <div class="xp-node" aria-hidden="true"><i class="fas fa-briefcase"></i></div>
+            <article class="xp-card" aria-labelledby="xp-role-1">
+              <header class="xp-head">
+                <h3 id="xp-role-1">Software Quality Assurance Engineer</h3>
+                <p class="xp-company"><span class="xp-co"><span class="xp-logo-tile"><img class="xp-logo" src="assets/projects/logo-ewn.webp" alt="" width="84" height="24" /></span>EWN Bangladesh Ltd.</span><span><i class="fas fa-location-dot" aria-hidden="true"></i> Dhaka, Bangladesh</span></p>
+              </header>
+              <section class="xp-block" aria-label="Projects worked on">
+                <h4 class="xp-label"><i class="fas fa-diagram-project" aria-hidden="true"></i> Projects worked on</h4>
+                <ul class="xp-projects"><li><a class="xp-proj" href="#qa-fueltrackr" data-open-segment="qa" data-flash="qa-fueltrackr"><img src="assets/projects/logo-fueltrackr.webp" alt="" width="24" height="24" loading="lazy" /><span>FuelTrackr</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li><a class="xp-proj" href="#qa-siavy" data-open-segment="qa" data-flash="qa-siavy"><img src="assets/projects/logo-siavy.webp" alt="" width="24" height="24" loading="lazy" /><span>SIAVY</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li><a class="xp-proj" href="#qa-recall" data-open-segment="qa" data-flash="qa-recall"><img src="assets/projects/logo-recall.webp" alt="" width="24" height="24" loading="lazy" /><span>Recall</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li><span class="xp-proj xp-proj-plain"><span>Prochar</span></span></li><li><a class="xp-proj" href="#qa-limo" data-open-segment="qa" data-flash="qa-limo"><img src="assets/projects/logo-limo.webp" alt="" width="24" height="24" loading="lazy" /><span>LIMO</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li><span class="xp-proj xp-proj-plain"><span>HR Clerks</span></span></li></ul>
+              </section>
+              <section class="xp-block" aria-label="Skills and activities applied">
+                <h4 class="xp-label"><i class="fas fa-wrench" aria-hidden="true"></i> Skills &amp; activities applied</h4>
+                <div class="xp-groups"><div class="xp-group"><h5>Testing</h5><ul class="tag-list"><li>Manual Testing</li><li>Functional Testing</li><li>Regression Testing</li><li>API Testing</li><li>Smoke Testing</li><li>Cross-Platform Testing</li><li>Exploratory Testing</li></ul></div><div class="xp-group"><h5>QA process</h5><ul class="tag-list"><li>Test Case Design</li><li>Bug Reporting</li><li>Release QA</li><li>QA Documentation</li></ul></div><div class="xp-group"><h5>Analysis &amp; support</h5><ul class="tag-list"><li>UXCam Session Analysis</li><li>Client Support</li></ul></div></div>
+              </section>
+            </article>
+          </li>
+
+          <!-- Previous Internship -->
+          <li class="xp-item">
+            <div class="xp-when">
+              <span class="xp-range"><time datetime="2026-07">July 2026</time> <span class="xp-to">to</span> <time datetime="2026-11">November 2026</time></span>
+            </div>
+            <div class="xp-node" aria-hidden="true"><i class="fas fa-user-graduate"></i></div>
+            <article class="xp-card" aria-labelledby="xp-role-2">
+              <header class="xp-head">
+                <h3 id="xp-role-2">Support &amp; QA Intern</h3>
+                <p class="xp-company"><span class="xp-co"><span class="xp-logo-tile"><img class="xp-logo" src="assets/projects/logo-ewn.webp" alt="" width="84" height="24" /></span>EWN Bangladesh Ltd.</span><span><i class="fas fa-location-dot" aria-hidden="true"></i> Dhaka, Bangladesh</span></p>
+              </header>
+              <section class="xp-block" aria-label="Projects worked on">
+                <h4 class="xp-label"><i class="fas fa-diagram-project" aria-hidden="true"></i> Projects worked on</h4>
+                <ul class="xp-projects"><li><a class="xp-proj" href="#qa-siavy" data-open-segment="qa" data-flash="qa-siavy"><img src="assets/projects/logo-siavy.webp" alt="" width="24" height="24" loading="lazy" /><span>SIAVY</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li><span class="xp-proj xp-proj-plain"><span>Prochar</span></span></li><li><a class="xp-proj" href="#qa-fueltrackr" data-open-segment="qa" data-flash="qa-fueltrackr"><img src="assets/projects/logo-fueltrackr.webp" alt="" width="24" height="24" loading="lazy" /><span>FuelTrackr</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li><a class="xp-proj" href="#qa-limo" data-open-segment="qa" data-flash="qa-limo"><img src="assets/projects/logo-limo.webp" alt="" width="24" height="24" loading="lazy" /><span>LIMO</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li></ul>
+              </section>
+              <section class="xp-block" aria-label="Skills and activities applied">
+                <h4 class="xp-label"><i class="fas fa-wrench" aria-hidden="true"></i> Skills &amp; activities applied</h4>
+                <div class="xp-groups"><div class="xp-group"><h5>Testing</h5><ul class="tag-list"><li>Manual Testing</li><li>Functional Testing</li><li>Regression Testing</li><li>UI/UX Testing</li></ul></div><div class="xp-group"><h5>QA process</h5><ul class="tag-list"><li>Test Case Design</li><li>Bug Reporting</li><li>Client-Side Bug Reporting</li><li>Verification</li><li>QA Documentation</li><li>Weekly Report Review</li></ul></div><div class="xp-group"><h5>Analysis &amp; support</h5><ul class="tag-list"><li>UXCam Session Analysis</li></ul></div></div>
+              </section>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Skills / Services Section -->
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">What I bring to the table</span>
+          <h2 class="section-title">Skills &amp; Expertise</h2>
+        </div>
+        <div class="skills-grid">
+          <!-- Testing & QA -->
+          <div class="skill-category">
+            <div class="skill-icon">
+              <i class="fas fa-bug"></i>
+            </div>
+            <h3 class="skill-title">Testing &amp; QA</h3>
+            <div class="skill-items">
+              <span class="skill-tag">Manual Testing</span>
+              <span class="skill-tag">Automation Testing</span>
+              <span class="skill-tag">Test Case Design</span>
+              <span class="skill-tag">Test Planning</span>
+              <span class="skill-tag">Functional Testing</span>
+              <span class="skill-tag">Regression Testing</span>
+              <span class="skill-tag">Mobile App Testing</span>
+              <span class="skill-tag">API Testing</span>
+              <span class="skill-tag">Postman</span>
+              <span class="skill-tag">Selenium WebDriver</span>
+              <span class="skill-tag">Playwright (learning)</span>
+              <span class="skill-tag">SaaS Product Testing</span>
+              <span class="skill-tag">SDLC</span>
+              <span class="skill-tag">STLC</span>
+            </div>
+          </div>
+
+          <!-- Software Engineering -->
+          <div class="skill-category">
+            <div class="skill-icon">
+              <i class="fas fa-project-diagram"></i>
+            </div>
+            <h3 class="skill-title">Software Engineering</h3>
+            <div class="skill-items">
+              <span class="skill-tag">OOP</span>
+              <span class="skill-tag">MVC Architecture</span>
+              <span class="skill-tag">SRS Documentation</span>
+              <span class="skill-tag">UML Diagrams</span>
+              <span class="skill-tag">Requirement Analysis</span>
+              <span class="skill-tag">Agile Basics</span>
+            </div>
+          </div>
+
+          <!-- Programming Languages -->
+          <div class="skill-category">
+            <div class="skill-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3 class="skill-title">Programming Languages</h3>
+            <div class="skill-items">
+              <span class="skill-tag">C</span>
+              <span class="skill-tag">C++</span>
+              <span class="skill-tag">C#</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">Python</span>
+            </div>
+          </div>
+
+          <!-- Web & Frameworks -->
+          <div class="skill-category">
+            <div class="skill-icon">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <h3 class="skill-title">Web &amp; Frameworks</h3>
+            <div class="skill-items">
+              <span class="skill-tag">ASP.NET MVC</span>
+              <span class="skill-tag">ASP.NET Core</span>
+              <span class="skill-tag">Entity Framework</span>
+              <span class="skill-tag">LINQ</span>
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Bootstrap</span>
+            </div>
+          </div>
+
+          <!-- Database -->
+          <div class="skill-category">
+            <div class="skill-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <h3 class="skill-title">Database</h3>
+            <div class="skill-items">
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">Database Design</span>
+            </div>
+          </div>
+
+          <!-- Tools & Platforms -->
+          <div class="skill-category">
+            <div class="skill-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3 class="skill-title">Tools &amp; Platforms</h3>
+            <div class="skill-items">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">Jira</span>
+              <span class="skill-tag">Draw.io</span>
+            </div>
+          </div>
+
+          <!-- Soft Skills -->
+          <div class="skill-category">
+            <div class="skill-icon">
+              <i class="fas fa-user-check"></i>
+            </div>
+            <h3 class="skill-title">Soft Skills</h3>
+            <div class="skill-items">
+              <span class="skill-tag">Problem Solving</span>
+              <span class="skill-tag">Analytical Thinking</span>
+              <span class="skill-tag">Team Collaboration</span>
+              <span class="skill-tag">Communication</span>
+              <span class="skill-tag">Documentation</span>
+              <span class="skill-tag">Time Management</span>
+            </div>
+          </div>
+
+          <!-- Robotics & Embedded Systems -->
+          <div class="skill-category">
+            <div class="skill-icon">
+              <i class="fas fa-microchip"></i>
+            </div>
+            <h3 class="skill-title">Robotics &amp; Embedded Systems</h3>
+            <div class="skill-items">
+              <span class="skill-tag">Circuit Design</span>
+              <span class="skill-tag">Arduino</span>
+              <span class="skill-tag">ESP32</span>
+              <span class="skill-tag">Motor Control</span>
+              <span class="skill-tag">Sensor Integration</span>
+              <span class="skill-tag">Robo Soccer Bot</span>
+              <span class="skill-tag">RC Bot Design</span>
+              <span class="skill-tag">Robot Chassis Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Academic Background</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div class="education-timeline">
+          <div class="education-item">
+            <div class="edu-marker">
+              <div class="edu-icon current">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+            </div>
+            <div class="edu-card">
+              <div class="edu-header">
+                <div>
+                  <h3>BSc in Computer Science &amp; Engineering</h3>
+                  <h4>American International University-Bangladesh (AIUB)</h4>
+                </div>
+                <div class="edu-badge">2022 - 2026</div>
+              </div>
+              <div class="edu-details">
+                <span class="edu-detail-item">
+                  <i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="education-item">
+            <div class="edu-marker">
+              <div class="edu-icon">
+                <i class="fas fa-school"></i>
+              </div>
+            </div>
+            <div class="edu-card">
+              <div class="edu-header">
+                <div>
+                  <h3>Higher Secondary Certificate (HSC)</h3>
+                  <h4>Govt. Shahid Smriti College, Mymensingh</h4>
+                </div>
+                <div class="edu-badge">2021</div>
+              </div>
+              <div class="edu-details">
+                <span class="edu-detail-item">
+                  <i class="fas fa-map-marker-alt"></i> Mymensingh, Bangladesh
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="education-item">
+            <div class="edu-marker">
+              <div class="edu-icon">
+                <i class="fas fa-book-open"></i>
+              </div>
+            </div>
+            <div class="edu-card">
+              <div class="edu-header">
+                <div>
+                  <h3>Secondary School Certificate (SSC)</h3>
+                  <h4>Armed Police Battalion Adarsha High School, Mymensingh</h4>
+                </div>
+                <div class="edu-badge">2019</div>
+              </div>
+              <div class="edu-details">
+                <span class="edu-detail-item">
+                  <i class="fas fa-map-marker-alt"></i> Mymensingh, Bangladesh
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">What I've worked on</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Real-world quality assurance work and the software I have built myself</p>
+        </div>
+
+        <div class="seg" role="tablist" aria-label="Project categories" style="--i:0">
+          <button type="button" role="tab" id="seg-qa" class="seg-btn" aria-controls="seg-panel-qa" aria-selected="true">
+            <i class="fas fa-clipboard-check" aria-hidden="true"></i><span>Professional QA Work</span><span class="seg-count">4</span>
+          </button>
+          <button type="button" role="tab" id="seg-dev" class="seg-btn" aria-controls="seg-panel-dev" aria-selected="false" tabindex="-1">
+            <i class="fas fa-code" aria-hidden="true"></i><span>Development Projects</span><span class="seg-count">5</span>
+          </button>
+        </div>
+
+        <div role="tabpanel" id="seg-panel-qa" aria-labelledby="seg-qa" class="seg-panel">
+          <p class="scope-note"><i class="fas fa-circle-info" aria-hidden="true"></i>
+            <span>These are applications I tested at EWN Bangladesh Ltd, first as an SQA Intern and now as a Software Quality Assurance Engineer.</span></p>
+          <div class="qa-grid">
+          <article class="qa-card" id="qa-fueltrackr" data-project="fueltrackr">
+          <div class="qa-visual">
+            <span class="badge-qa"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Professional QA Project</span>
+            <img class="qa-phone qa-phone-a" src="assets/projects/fueltrackr-1.webp" alt="FuelTrackr home screen showing this month’s spend, fuel, refuels and efficiency, with monthly guidance and upcoming maintenance." data-caption="iOS · Home dashboard" width="640" height="1385" loading="lazy" />
+            <img class="qa-phone qa-phone-b" src="assets/projects/fueltrackr-2.webp" alt="FuelTrackr Quick Add menu with Refuel, Smart Refuel, Service / Maintenance and Expense options." data-caption="iOS · Quick Add menu" width="640" height="1385" loading="lazy" />
+          </div>
+          <div class="qa-body">
+            <div class="qa-head">
+              <img class="qa-logo" src="assets/projects/logo-fueltrackr.webp" alt="FuelTrackr logo" width="52" height="52" loading="lazy" />
+              <div>
+                <h3 class="qa-name">FuelTrackr</h3>
+                <p class="qa-meta">Fuel Management / Automotive · Android &amp; iOS</p>
+              </div>
+            </div>
+            <p class="qa-desc">A mobile fuel and vehicle management app that helps users track refuels, fuel spending, efficiency, maintenance, and overall vehicle ownership costs.</p>
+            <div class="store-block"><p class="store-label">Get the app</p><ul class="store-links" aria-label="FuelTrackr links"><li><a class="store-link store-web" href="https://fueltrackr.ewntech.com/" target="_blank" rel="noopener" aria-label="FuelTrackr on the web (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 4 6 4 9.5s-1.4 6.8-4 9.5c-2.6-2.7-4-6-4-9.5s1.4-6.8 4-9.5z"/></svg><span class="store-text"><small>Visit the</small><strong>Website</strong></span></a></li><li><a class="store-link store-play" href="https://play.google.com/store/apps/details?id=com.ewn.fuelTrackr" target="_blank" rel="noopener" aria-label="FuelTrackr on Google Play (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="store-text"><small>Get it on</small><strong>Google Play</strong></span></a></li><li><a class="store-link store-ios" href="https://apps.apple.com/us/app/fueltrackr-fuel-mileage-log/id6818039778" target="_blank" rel="noopener" aria-label="FuelTrackr on the App Store (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a></li></ul></div>
+            <p class="qa-role"><span>My role</span>SQA Intern → SQA Engineer, EWN Bangladesh Ltd</p>
+            <ul class="tag-list" aria-label="Skills applied"><li>Mobile Application Testing</li><li>Manual Testing</li><li>Functional Testing</li><li>Regression Testing</li><li>Test Case Execution</li></ul>
+            <button type="button" class="btn btn-outline qa-open" data-open="fueltrackr" aria-haspopup="dialog">
+              <span>View QA contributions</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="qa-detail" hidden><ul><li>Performed functional, smoke, and regression testing across mobile application releases.</li><li>Validated refueling workflows and Smart Refuel functionality.</li><li>Tested currency-related scenarios, data consistency, and calculation accuracy.</li><li>Verified application behavior under different user inputs and edge cases.</li><li>Identified, documented, and reported defects.</li><li>Verified developer fixes and performed release validation.</li></ul></div>
+          </article>
+          <article class="qa-card" id="qa-siavy" data-project="siavy">
+          <div class="qa-visual">
+            <span class="badge-qa"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Professional QA Project</span>
+            <img class="qa-phone qa-phone-a" src="assets/projects/siavy-1.webp" alt="SIAVY mobile home screen titled “Where Tourism Meets Entertainment”, with a search bar and popular experiences." data-caption="Mobile web · Home" width="640" height="1232" loading="lazy" />
+            <img class="qa-phone qa-phone-b" src="assets/projects/siavy-2.webp" alt="SIAVY experience listing for a camping trip, with a photo gallery and booking details." data-caption="Mobile web · Experience detail" width="640" height="1232" loading="lazy" />
+          </div>
+          <div class="qa-body">
+            <div class="qa-head">
+              <img class="qa-logo" src="assets/projects/logo-siavy.webp" alt="SIAVY logo" width="52" height="52" loading="lazy" />
+              <div>
+                <h3 class="qa-name">SIAVY</h3>
+                <p class="qa-meta">Travel &amp; Tourism · Web, Android &amp; iOS</p>
+              </div>
+            </div>
+            <p class="qa-desc">A travel and tourism platform for discovering, booking, and managing tour packages, with support for customer and tour-guide workflows across web and mobile apps.</p>
+            <div class="store-block"><p class="store-label">Get the app</p><ul class="store-links" aria-label="SIAVY links"><li><a class="store-link store-play" href="https://play.google.com/store/apps/details?id=com.ewn.siavy&amp;pcampaignid=web_share" target="_blank" rel="noopener" aria-label="SIAVY on Google Play (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="store-text"><small>Get it on</small><strong>Google Play</strong></span></a></li></ul></div>
+            <p class="qa-role"><span>My role</span>SQA Intern → SQA Engineer, EWN Bangladesh Ltd</p>
+            <ul class="tag-list" aria-label="Skills applied"><li>Web Testing</li><li>Android Testing</li><li>iOS Testing</li><li>Functional Testing</li><li>Regression Testing</li><li>End-to-End Testing</li></ul>
+            <button type="button" class="btn btn-outline qa-open" data-open="siavy" aria-haspopup="dialog">
+              <span>View QA contributions</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="qa-detail" hidden><ul><li>Reviewed client requirements and project documentation.</li><li>Performed smoke, functional, and end-to-end testing.</li><li>Validated customer and tour guide workflows.</li><li>Tested booking, checkout, and related application functionality.</li><li>Performed cross-platform testing across web and mobile applications.</li><li>Verified developer updates against client requirements.</li><li>Conducted regression testing after bug fixes and feature updates.</li></ul></div>
+          </article>
+          <article class="qa-card" id="qa-recall" data-project="recall">
+          <div class="qa-visual">
+            <span class="badge-qa"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Professional QA Project</span>
+            <img class="qa-phone qa-phone-a" src="assets/projects/recall-1.webp" alt="Recall home screen with a search bar for saved items, a resurfaced save card and the latest saves." data-caption="Android · Home" width="640" height="1422" loading="lazy" />
+            <img class="qa-phone qa-phone-b" src="assets/projects/recall-2.webp" alt="Recall “Save this spark” screen where a title, short intention and suggested collection are added." data-caption="Android · Save flow" width="640" height="1422" loading="lazy" />
+          </div>
+          <div class="qa-body">
+            <div class="qa-head">
+              <img class="qa-logo" src="assets/projects/logo-recall.webp" alt="Recall logo" width="52" height="52" loading="lazy" />
+              <div>
+                <h3 class="qa-name">Recall</h3>
+                <p class="qa-meta">Productivity · Android</p>
+              </div>
+            </div>
+            <p class="qa-desc">An Android productivity app that helps users organize saved screenshots, search and rediscover useful content, and turn saved information into actionable items.</p>
+            <div class="store-block"><p class="store-label">Get the app</p><ul class="store-links" aria-label="Recall links"><li><a class="store-link store-play" href="https://play.google.com/store/apps/details?id=com.ewn.recall" target="_blank" rel="noopener" aria-label="Recall on Google Play (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="store-text"><small>Get it on</small><strong>Google Play</strong></span></a></li></ul></div>
+            <p class="qa-role"><span>My role</span>SQA Intern → SQA Engineer, EWN Bangladesh Ltd</p>
+            <ul class="tag-list" aria-label="Skills applied"><li>Android Testing</li><li>Manual Testing</li><li>Upgrade Testing</li><li>Regression Testing</li><li>Release Validation</li></ul>
+            <button type="button" class="btn btn-outline qa-open" data-open="recall" aria-haspopup="dialog">
+              <span>View QA contributions</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="qa-detail" hidden><ul><li>Executed Android application functional testing.</li><li>Performed upgrade testing to verify existing user data preservation.</li><li>Validated application behavior across different versions.</li><li>Tested data persistence and key application workflows.</li><li>Performed regression testing and release candidate verification.</li><li>Supported release notes, Play Store listing, and feature graphic preparation.</li></ul></div>
+          </article>
+          <article class="qa-card" id="qa-limo" data-project="limo">
+          <div class="qa-visual">
+            <span class="badge-qa"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Professional QA Project</span>
+            <img class="qa-phone qa-phone-a" src="assets/projects/limo-1.webp" alt="LIMO app launch screen showing the LIMO logo on a blue background." data-caption="iOS · Launch screen" width="640" height="1385" loading="lazy" />
+            <img class="qa-phone qa-phone-b" src="assets/projects/limo-2.webp" alt="LIMO rider screen with a map, a “Where to?” destination field and a promotional banner." data-caption="iOS · Rider home" width="640" height="1385" loading="lazy" />
+          </div>
+          <div class="qa-body">
+            <div class="qa-head">
+              <img class="qa-logo" src="assets/projects/logo-limo.webp" alt="LIMO logo" width="52" height="52" loading="lazy" />
+              <div>
+                <h3 class="qa-name">LIMO</h3>
+                <p class="qa-meta">Ride-hailing · Mobile (Rider &amp; Driver apps)</p>
+              </div>
+            </div>
+            <p class="qa-desc">A ride-hailing platform with Rider and Driver applications supporting trip booking, dispatch, live tracking, payments, chat, referrals, and complete ride-management workflows.</p>
+            <div class="store-block"><p class="store-label">Get the app</p><ul class="store-links" aria-label="LIMO links"><li><a class="store-link store-play" href="https://play.google.com/store/apps/details?id=com.ewn.rider" target="_blank" rel="noopener" aria-label="LIMO on Google Play (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="store-text"><small>Get it on</small><strong>Google Play</strong></span></a></li><li><a class="store-link store-ios" href="https://apps.apple.com/us/app/limo-for-riders/id1668670691" target="_blank" rel="noopener" aria-label="LIMO on the App Store (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a></li></ul></div>
+            <p class="qa-role"><span>My role</span>SQA Intern → SQA Engineer, EWN Bangladesh Ltd</p>
+            <ul class="tag-list" aria-label="Skills applied"><li>Mobile App Testing</li><li>UI/UX Testing</li><li>UXCam Session Analysis</li><li>Bug Reporting</li></ul>
+            <button type="button" class="btn btn-outline qa-open" data-open="limo" aria-haspopup="dialog">
+              <span>View QA contributions</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="qa-detail" hidden><ul><li>Performed QA testing and defect reporting for the LIMO mobile applications.</li><li>Carried out UI/UX testing and UXCam session analysis.</li><li>Verified reported issues and fixes as part of the QA team.</li></ul></div>
+          </article>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="seg-panel-dev" aria-labelledby="seg-dev" class="seg-panel" hidden>
+          <p class="scope-note"><i class="fas fa-circle-info" aria-hidden="true"></i>
+            <span>Software I <strong>designed and built</strong> through academic coursework and independent work. Source code is on GitHub.</span></p>
+          <div class="dev-grid">
+          <article class="project-card dev-card dev-featured">
+            <div class="project-window"><div class="window-dots"><span></span><span></span><span></span></div><span class="mono window-label">fixtureflow.py</span></div>
+            <div class="project-body dev-featured-body">
+              <div class="dev-featured-main">
+                <p class="dev-label">Software Development · Automation</p>
+                <h3>FixtureFlow</h3>
+                <ul class="tag-list"><li>Python</li><li>Automation</li><li>Sports Management</li></ul>
+                <p>A Python-based tournament fixture management tool that automates match scheduling, calculates byes, and generates round-wise tournament fixtures.</p>
+                <ul class="contrib-list">
+                  <li>Developed automated tournament fixture generation.</li>
+                  <li>Implemented scheduling logic and bye calculations.</li>
+                  <li>Simplified tournament organization through automation.</li>
+                  <li>Contributed to its use during AIUB GAMES 2024.</li>
+                </ul>
+                <a href="https://github.com/siddique0203/FixtureFlow" target="_blank" rel="noopener" class="project-btn"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a>
+              </div>
+              <aside class="dev-impact" aria-label="Impact">
+                <span class="impact-num">3,000+</span>
+                <span class="impact-text">participants at <strong>AIUB GAMES 2024</strong>, where FixtureFlow was used</span>
+              </aside>
+            </div>
+          </article>
+
+          <article class="project-card dev-card">
+            <div class="project-window"><div class="window-dots"><span></span><span></span><span></span></div><span class="mono window-label">ShiftingService.sln</span></div>
+            <div class="project-body">
+              <p class="dev-label">Software Development · REST API</p>
+              <h3>Shifting Service Management System</h3>
+              <ul class="tag-list"><li>ASP.NET Web API</li><li>C#</li><li>Entity Framework</li><li>SQL Server</li><li>Postman</li></ul>
+              <p>A RESTful Web API backend that digitizes house and office shifting by connecting customers, agencies, and administrators through quotation, booking, and status-tracking workflows.</p>
+              <ul class="contrib-list">
+                <li>Built on a three-tier architecture: API controllers, business-logic services, and Entity Framework data access.</li>
+                <li>Implemented the quotation-to-booking flow with automatic status transitions.</li>
+                <li>Added search and filtering, service-history logs, and a feedback and rating system.</li>
+                <li>Tested every endpoint in Postman, including invalid requests and edge cases.</li>
+              </ul>
+              <a href="https://github.com/siddique0203/DotNet_PROJECT" target="_blank" rel="noopener" class="project-btn"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card dev-card">
+            <div class="project-window"><div class="window-dots"><span></span><span></span><span></span></div><span class="mono window-label">crafty/test_plan.md</span></div>
+            <div class="project-body">
+              <p class="dev-label">Software Testing · Academic Project</p>
+              <h3>Crafty</h3>
+              <ul class="tag-list"><li>Test Planning</li><li>Manual Testing</li><li>Postman</li><li>SRS</li><li>UML</li></ul>
+              <p>Quality-assurance documentation for a handmade-products e-commerce platform, from requirements to test execution.</p>
+              <ul class="contrib-list">
+                <li>Prepared a comprehensive software test plan with functional and non-functional scenarios.</li>
+                <li>Documented test cases, schedules, risk analysis, and QA resource planning.</li>
+                <li>Executed manual and Postman API tests and tracked defects systematically.</li>
+                <li>Authored the Software Requirement Specification with use-case modeling.</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/siddique0203/Software-Quality-Testing-SQT-Project" target="_blank" rel="noopener" class="project-btn"><i class="fab fa-github" aria-hidden="true"></i> Test plan</a>
+                <a href="https://github.com/siddique0203/SRS_of_Crafty" target="_blank" rel="noopener" class="project-btn"><i class="fab fa-github" aria-hidden="true"></i> SRS document</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card dev-card">
+            <div class="project-window"><div class="window-dots"><span></span><span></span><span></span></div><span class="mono window-label">agriconnect/index.php</span></div>
+            <div class="project-body">
+              <p class="dev-label">Web Development</p>
+              <h3>AgriConnect</h3>
+              <ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li></ul>
+              <p>A web platform connecting farmers, suppliers, and buyers, with full CRUD functionality backed by a database to manage users, products, and transactions.</p>
+              <a href="https://github.com/siddique0203/AgriConnect" target="_blank" rel="noopener" class="project-btn"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card dev-card">
+            <div class="project-window"><div class="window-dots"><span></span><span></span><span></span></div><span class="mono window-label">GovtAid.cs</span></div>
+            <div class="project-body">
+              <p class="dev-label">Software Development</p>
+              <h3>GovtAid</h3>
+              <ul class="tag-list"><li>C#</li></ul>
+              <p>A service facilitation platform enabling users to access government services through brokers, featuring authentication, role-based access control, and broker management.</p>
+              <a href="https://github.com/siddique0203/C-Sharp" target="_blank" rel="noopener" class="project-btn"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a>
+            </div>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Academic Achievements -->
+    <section id="research" class="research-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Academics</span>
+          <h2 class="section-title">Research &amp; Academic Achievements</h2>
+          <p class="section-subtitle">Research, Innovation &amp; Academic Excellence</p>
+        </div>
+
+        <ol class="rs-path" aria-label="Academic timeline">
+          <li><span class="rs-when">Summer 2022–23</span><span class="rs-what">Winner, Physics Poster Contest 2023</span></li>
+          <li><span class="rs-when">Spring 2025–2026</span><span class="rs-what">SymptoGuard undergraduate thesis</span></li>
+          <li><span class="rs-when">06 Aug 2026</span><span class="rs-what">AIUB Thesis Day presentation</span></li>
+          <li class="is-key"><span class="rs-when">Accepted</span><span class="rs-what">Research paper accepted at ACDSA</span></li>
+        </ol>
+
+        <article class="rs-thesis" aria-labelledby="thesis-title">
+          <header class="rs-head">
+            <p class="rs-eyebrow">Undergraduate Thesis &amp; Research</p>
+            <h3 id="thesis-title">SymptoGuard: Machine Learning-Based Disease Prediction</h3>
+            <p class="rs-meta">American International University-Bangladesh (AIUB) · Spring 2025–2026 · Presented at AIUB Thesis Day, 06 August 2026</p>
+            <p class="rs-status"><i class="fas fa-circle-check" aria-hidden="true"></i> Research paper accepted at ACDSA</p>
+          </header>
+
+          <dl class="rs-results" aria-label="Reported evaluation results">
+            <div class="rs-result is-lead"><dt>Accuracy</dt><dd>89.60%</dd></div>
+            <div class="rs-result"><dt>Weighted F1-score</dt><dd>89.66%</dd></div>
+            <div class="rs-result"><dt>Macro F1-score</dt><dd>89.62%</dd></div>
+          </dl>
+
+          <p class="rs-lead">SymptoGuard is an AI-powered disease prediction system that analyzes user-reported symptoms to generate disease predictions and provide interpretable insights.</p>
+
+          <div class="rs-actions">
+            <a class="btn btn-primary" href="https://symptoguard.streamlit.app" target="_blank" rel="noopener"><span>Live application</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a class="btn btn-outline" href="https://github.com/siddique0203/SymptoGuard" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>View on GitHub</span></a>
+            <button type="button" class="rs-toggle" id="rsToggle" aria-expanded="false" aria-controls="rsMore">
+              <span>Read more</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+
+          <div class="rs-more" id="rsMore">
+            <div class="rs-more-inner">
+              <p>The project explores machine learning techniques for symptom-based disease prediction, combining predictive modeling with explainable AI to improve model interpretability. The associated research paper has been accepted at ACDSA.</p>
+              <p class="rs-results-note">Reported results of the optimized Bernoulli Naive Bayes model on the processed 100-class dataset.</p>
+              <dl class="rs-specs">
+                <div><dt>Model</dt><dd>Bernoulli Naive Bayes, hyperparameter-optimized (alpha = 0.3497)</dd></div>
+                <div><dt>Explainability</dt><dd>SHAP-based feature explanations</dd></div>
+                <div><dt>Full dataset</dt><dd>≈246,945 records · 377 symptoms · ≈773–774 disease labels</dd></div>
+                <div><dt>Evaluated on</dt><dd>Processed set of 100 disease classes and 227 symptom features</dd></div>
+                <div><dt>Stack</dt><dd>Python, Scikit-learn, Optuna, SHAP, Streamlit</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="rs-physics" aria-labelledby="physics-title">
+          <div class="physics-media">
+              <div class="achievement-gallery cert-gallery rotator" data-achievement="physics" data-interval="2500" data-images='["assets/achievements/poster-1.jpg","assets/achievements/poster-2.jpg","assets/achievements/poster-3.jpg","assets/achievements/poster-4.jpg"]' data-title="Physics Poster Contest 2023: Winner" role="group" aria-roledescription="carousel" aria-label="Physics Poster Contest photos">
+                <button type="button" class="achievement-photo rot-slide is-active" data-index="0" style="--bg: url('assets/achievements/poster-1.jpg')" aria-label="View photo 1 of 4 larger"><img src="assets/achievements/poster-1.jpg" alt="Winner trophy and Certificate of Achievement for the Physics Poster Contest 2023 at AIUB" loading="lazy" /></button>
+                <button type="button" class="achievement-photo rot-slide" data-index="1" style="--bg: url('assets/achievements/poster-2.jpg')" aria-label="View photo 2 of 4 larger"><img src="assets/achievements/poster-2.jpg" alt="Award ceremony stage for the Physics Poster Contest 2023, with award recipients and guests" loading="lazy" /></button>
+                <button type="button" class="achievement-photo rot-slide" data-index="2" style="--bg: url('assets/achievements/poster-3.jpg')" aria-label="View photo 3 of 4 larger"><img src="assets/achievements/poster-3.jpg" alt="Presenting awards at the Physics Poster Contest 2023 award ceremony" loading="lazy" /></button>
+                <button type="button" class="achievement-photo rot-slide" data-index="3" style="--bg: url('assets/achievements/poster-4.jpg')" aria-label="View photo 4 of 4 larger"><img src="assets/achievements/poster-4.jpg" alt="Winner trophy displayed in the auditorium at the Physics Poster Contest 2023 award ceremony" loading="lazy" /></button>
+              </div>
+              <div class="rot-bar">
+                <div class="rot-dots slider-dots" aria-hidden="true"></div>
+                <button type="button" class="btn btn-outline achievement-toggle" data-target="physics"><i class="fas fa-images" aria-hidden="true"></i><span>View all photos</span></button>
+              </div>
+            </div>
+
+          <div class="rs-physics-info">
+            <p class="rs-eyebrow">Academic Achievement · Winner</p>
+            <h3 id="physics-title">Physics Poster Contest 2023</h3>
+            <p>Won the Best Poster Award in the AIUB Physics Poster Contest 2023, organized by the Department of Physics in association with the AIUB Research for Development (R&amp;D) club.</p>
+            <dl class="rs-specs">
+              <div><dt>Organizer</dt><dd>Department of Physics, AIUB, with the AIUB R&amp;D club</dd></div>
+              <div><dt>Session</dt><dd>Summer 2022–23</dd></div>
+              <div><dt>Recognition</dt><dd>Winner: trophy and Certificate of Achievement</dd></div>
+              <div><dt>Award ceremony</dt><dd>Held on International Mother Language Day, 2024</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Extracurricular Activities & Achievements -->
+    <section id="activities" class="achievements-section activities-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Beyond academics</span>
+          <h2 class="section-title">Extracurricular Activities &amp; Achievements</h2>
+          <p class="section-subtitle">Beyond Academics: Competitions, Teamwork &amp; Community Engagement</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Activity categories">
+          <button type="button" role="tab" id="tab-robotics" class="tab" aria-controls="panel-robotics" aria-selected="true"><i class="fas fa-robot" aria-hidden="true"></i> Robotics &amp; Engineering</button>
+          <button type="button" role="tab" id="tab-sports" class="tab" aria-controls="panel-sports" aria-selected="false" tabindex="-1"><i class="fas fa-people-group" aria-hidden="true"></i> Sports &amp; Volunteering</button>
+        </div>
+
+        <div role="tabpanel" id="panel-robotics" aria-labelledby="tab-robotics" class="tab-panel">
+          <div class="activity-intro">
+            <p>Robo Soccer is my main robotics focus: one championship title and six national and inter-university competitions, built on hands-on engineering work.</p>
+            <ul class="tag-list" aria-label="Engineering areas"><li>Robo Soccer Bot</li><li>RC Bot Design</li><li>Robot Chassis Design</li><li>Arduino</li><li>ESP32</li><li>Circuit Design</li><li>Sensor Integration</li><li>Motor Control</li></ul>
+          </div>
+          <div class="slider" data-interval="2500" role="group" aria-roledescription="carousel" aria-label="Robotics competitions">
+            <div class="slider-track">
+            <article class="slide robo-slide" role="group" aria-roledescription="slide" aria-label="1 of 7">
+              <div class="achievement-gallery cert-gallery robo-photo" data-achievement="robo-champion" data-images='["assets/achievements/robo-1.jpg","assets/achievements/robo-2.jpg","assets/achievements/robo-3.jpg","assets/achievements/robo-4.jpg"]' data-title="AIUB Intra-University Soccer-Bot Competition: Champion">
+                <button type="button" class="achievement-photo cert-frame" data-index="0" aria-label="View Soccer-Bot competition photos larger">
+                  <img src="assets/achievements/robo-1.jpg" alt="Robo Soccer arena at the AIUB Intra-University Soccer-Bot Competition, with competing bots on the green field and teams watching" loading="lazy" />
+                </button>
+              </div>
+              <div class="slide-info">
+                <span class="slide-kicker"><i class="fas fa-trophy" aria-hidden="true"></i> Champion · 01 / 07</span>
+                <h3>AIUB Intra-University Soccer-BOT Competition 2025</h3>
+                <p class="slide-sub">Robo Soccer · Championship title</p>
+                <dl class="meta">
+                  <div><dt>Segment</dt><dd>Robo Soccer</dd></div>
+                  <div><dt>Result</dt><dd>Champion · Team Real Steal (5 members)</dd></div>
+                  <div><dt>Date</dt><dd>28 Aug 2025</dd></div>
+                  <div><dt>Organizer</dt><dd>AIUB Robotic Crew (ARC)</dd></div>
+                  <div><dt>Venue</dt><dd>AIUB Campus</dd></div>
+                </dl>
+                <div class="slide-actions">
+                  <a class="btn btn-primary official-link" href="https://www.aiub.edu/aiub-intra-university-soccer-bot-competition-2025" target="_blank" rel="noopener"><i class="fas fa-landmark" aria-hidden="true"></i><span>Official AIUB announcement</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  <button type="button" class="btn btn-outline achievement-toggle" data-target="robo-champion"><i class="fas fa-images" aria-hidden="true"></i><span>Trophy and bot photos</span></button>
+                </div>
+              </div>
+            </article>
+            <article class="slide robo-slide" role="group" aria-roledescription="slide" aria-label="2 of 7">
+              <div class="achievement-gallery cert-gallery" data-images='["assets/activities/ewu-national-robofest-2024.webp"]' data-title="EWU National RoboFest 2024">
+                <button type="button" class="achievement-photo cert-frame" data-index="0" aria-label="View EWU National RoboFest 2024 certificate larger">
+                  <img src="assets/activities/ewu-national-robofest-2024.webp" alt="Certificate of Participation for Robo Soccer at EWU National RoboFest 2024" loading="lazy" />
+                </button>
+              </div>
+              <div class="slide-info">
+                <span class="slide-kicker">02 / 07</span>
+                <h3>EWU National RoboFest 2024</h3>
+                <p class="slide-sub">Presented by Prime Bank</p>
+                <dl class="meta">
+                  <div><dt>Segment</dt><dd>Robo Soccer</dd></div>
+                  <div><dt>Role</dt><dd>Participant</dd></div>
+                  <div><dt>Date</dt><dd>7–9 Nov 2024</dd></div>
+                  <div><dt>Organizer</dt><dd>East West University Robotics Club</dd></div>
+                  <div><dt>Venue</dt><dd>EWU campus, Dhaka</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="slide robo-slide" role="group" aria-roledescription="slide" aria-label="3 of 7">
+              <div class="achievement-gallery cert-gallery" data-images='["assets/activities/jusc-science-festival-2024.webp"]' data-title="6th JUSC National Science Festival 2024">
+                <button type="button" class="achievement-photo cert-frame" data-index="0" aria-label="View 6th JUSC National Science Festival 2024 certificate larger">
+                  <img src="assets/activities/jusc-science-festival-2024.webp" alt="Certificate of Participation for Robo Soccer at 6th JUSC National Science Festival 2024" loading="lazy" />
+                </button>
+              </div>
+              <div class="slide-info">
+                <span class="slide-kicker">03 / 07</span>
+                <h3>6th JUSC National Science Festival 2024</h3>
+                <p class="slide-sub">University category</p>
+                <dl class="meta">
+                  <div><dt>Segment</dt><dd>Robo Soccer</dd></div>
+                  <div><dt>Role</dt><dd>Participant</dd></div>
+                  <div><dt>Date</dt><dd>21 Sep 2024</dd></div>
+                  <div><dt>Organizer</dt><dd>Jahangirnagar University Science Club</dd></div>
+                  
+                </dl>
+              </div>
+            </article>
+            <article class="slide robo-slide" role="group" aria-roledescription="slide" aria-label="4 of 7">
+              <div class="achievement-gallery cert-gallery" data-images='["assets/activities/aust-mindsparks-24.webp"]' data-title="MindSparks ’24">
+                <button type="button" class="achievement-photo cert-frame" data-index="0" aria-label="View MindSparks ’24 certificate larger">
+                  <img src="assets/activities/aust-mindsparks-24.webp" alt="Certificate of Participation for Robo Soccer at MindSparks ’24" loading="lazy" />
+                </button>
+              </div>
+              <div class="slide-info">
+                <span class="slide-kicker">04 / 07</span>
+                <h3>MindSparks ’24</h3>
+                <p class="slide-sub">Presented by One Bank PLC</p>
+                <dl class="meta">
+                  <div><dt>Segment</dt><dd>Robo Soccer</dd></div>
+                  <div><dt>Role</dt><dd>Participant</dd></div>
+                  <div><dt>Date</dt><dd>14 Dec 2024</dd></div>
+                  <div><dt>Organizer</dt><dd>AUST Innovation and Design Club</dd></div>
+                  
+                </dl>
+              </div>
+            </article>
+            <article class="slide robo-slide" role="group" aria-roledescription="slide" aria-label="5 of 7">
+              <div class="achievement-gallery cert-gallery" data-images='["assets/activities/ist-ece-day-2025.webp"]' data-title="6th ECE Day 2025">
+                <button type="button" class="achievement-photo cert-frame" data-index="0" aria-label="View 6th ECE Day 2025 certificate larger">
+                  <img src="assets/activities/ist-ece-day-2025.webp" alt="Certificate of Participation for Robo Soccer at 6th ECE Day 2025" loading="lazy" />
+                </button>
+              </div>
+              <div class="slide-info">
+                <span class="slide-kicker">05 / 07</span>
+                <h3>6th ECE Day 2025</h3>
+                <p class="slide-sub">Institute of Science & Technology</p>
+                <dl class="meta">
+                  <div><dt>Segment</dt><dd>Robo Soccer</dd></div>
+                  <div><dt>Role</dt><dd>Participant</dd></div>
+                  <div><dt>Date</dt><dd>Oct 2025</dd></div>
+                  <div><dt>Organizer</dt><dd>Electronics Communication & Robotics Club (ECRCIST)</dd></div>
+                  
+                </dl>
+              </div>
+            </article>
+            <article class="slide robo-slide" role="group" aria-roledescription="slide" aria-label="6 of 7">
+              <div class="achievement-gallery cert-gallery" data-images='["assets/activities/ismail-al-jazari-robotics-fest-2025.webp"]' data-title="Ismail Al-Jazari Robotics Fest 2025">
+                <button type="button" class="achievement-photo cert-frame" data-index="0" aria-label="View Ismail Al-Jazari Robotics Fest 2025 certificate larger">
+                  <img src="assets/activities/ismail-al-jazari-robotics-fest-2025.webp" alt="Certificate of Participation for Robo Soccer at Ismail Al-Jazari Robotics Fest 2025" loading="lazy" />
+                </button>
+              </div>
+              <div class="slide-info">
+                <span class="slide-kicker">06 / 07</span>
+                <h3>Ismail Al-Jazari Robotics Fest 2025</h3>
+                <p class="slide-sub">Inventor & Roboticist</p>
+                <dl class="meta">
+                  <div><dt>Segment</dt><dd>Robo Soccer</dd></div>
+                  <div><dt>Role</dt><dd>Participant</dd></div>
+                  <div><dt>Date</dt><dd>13 Nov 2025</dd></div>
+                  <div><dt>Organizer</dt><dd>Bangladesh Islami Chhatrashibir, Private University West</dd></div>
+                  
+                </dl>
+              </div>
+            </article>
+            <article class="slide robo-slide" role="group" aria-roledescription="slide" aria-label="7 of 7">
+              <div class="achievement-gallery cert-gallery" data-images='["assets/activities/innoverse-bangladesh-2025.webp"]' data-title="Innoverse Bangladesh 2025">
+                <button type="button" class="achievement-photo cert-frame" data-index="0" aria-label="View Innoverse Bangladesh 2025 certificate larger">
+                  <img src="assets/activities/innoverse-bangladesh-2025.webp" alt="Certificate of Appreciation for Robo Soccer at Innoverse Bangladesh 2025" loading="lazy" />
+                </button>
+              </div>
+              <div class="slide-info">
+                <span class="slide-kicker">07 / 07</span>
+                <h3>Innoverse Bangladesh 2025</h3>
+                <p class="slide-sub">National Science and Technology Carnival</p>
+                <dl class="meta">
+                  <div><dt>Segment</dt><dd>Robo Soccer</dd></div>
+                  <div><dt>Role</dt><dd>Participant</dd></div>
+                  <div><dt>Date</dt><dd>14–15 Nov 2025</dd></div>
+                  <div><dt>Organizer</dt><dd>WhiteBoard Initiatives</dd></div>
+                  <div><dt>Venue</dt><dd>BUET, Dhaka</dd></div>
+                </dl>
+              </div>
+            </article>
+            </div>
+            <div class="slider-controls">
+              <button type="button" class="slider-btn slider-prev" aria-label="Previous slide"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+              <div class="slider-dots"></div>
+              <span class="slider-count" aria-hidden="true"></span>
+              <button type="button" class="slider-btn slider-next" aria-label="Next slide"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+            <div class="slider-progress" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-sports" aria-labelledby="tab-sports" class="tab-panel" hidden>
+          <div class="slider" data-interval="2500" role="group" aria-roledescription="carousel" aria-label="Sports and volunteering photos">
+            <div class="vol-layout">
+              <div class="vol-info">
+                <span class="slide-kicker">Dec 2024 – Jul 2025</span>
+                <h3>Office of Sports, AIUB</h3>
+                <p class="slide-sub">In-Charge, Volunteer Unit</p>
+                <ul class="vol-list">
+                  <li>Led planning and execution of major inter-college and intra-university tournaments.</li>
+                  <li>Supervised volunteers for event logistics and coordination.</li>
+                </ul>
+                <ul class="tag-list" aria-label="Focus areas"><li>Teamwork</li><li>Collaboration</li><li>Communication</li><li>Event coordination</li><li>Volunteering</li></ul>
+                <a class="cross-link" href="#projects" data-open-segment="dev">
+                  <span class="cross-kicker">AIUB GAMES 2024</span>
+                  <span>Developed FixtureFlow, the tool used to generate the tournament fixtures.</span>
+                  <span class="cross-go">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+              </div>
+              <div class="slider-track">
+                <article class="slide vol-slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+                  <div class="achievement-gallery cert-gallery" data-images='["assets/activities/office-of-sports-volunteer-team.webp"]' data-title="Office of Sports volunteer team at AIUB">
+                    <button type="button" class="achievement-photo cert-frame" data-index="0" aria-label="View photo larger"><img src="assets/activities/office-of-sports-volunteer-team.webp" alt="Office of Sports volunteer team at AIUB" loading="lazy" /></button>
+                  </div>
+                  <p class="slide-caption">Volunteer team, Office of Sports, AIUB</p>
+                </article>
+                <article class="slide vol-slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+                  <div class="achievement-gallery cert-gallery" data-images='["assets/activities/inter-college-cricket-2025-prize-giving.webp"]' data-title="AIUB Inter College Cricket Championship 2025 prize-giving ceremony">
+                    <button type="button" class="achievement-photo cert-frame" data-index="0" aria-label="View photo larger"><img src="assets/activities/inter-college-cricket-2025-prize-giving.webp" alt="AIUB Inter College Cricket Championship 2025 prize-giving ceremony" loading="lazy" /></button>
+                  </div>
+                  <p class="slide-caption">AIUB Inter College Cricket Championship 2025, prize-giving ceremony</p>
+                </article>
+              </div>
+            </div>
+            <div class="slider-controls">
+              <button type="button" class="slider-btn slider-prev" aria-label="Previous slide"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+              <div class="slider-dots"></div>
+              <span class="slider-count" aria-hidden="true"></span>
+              <button type="button" class="slider-btn slider-next" aria-label="Next slide"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+            <div class="slider-progress" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Let's work together</span>
+          <h2 class="section-title">Get In Touch</h2>
+        </div>
+        <div class="cx">
+          <aside class="cx-panel">
+            <h3>Let's Connect</h3>
+            <p class="cx-lead">Have a question, opportunity, or idea to discuss? Feel free to reach out. I’d be happy to connect!</p>
+            <ul class="cx-list">
+              <li>
+                <a class="cx-row" href="mailto:siddique0203@gmail.com">
+                  <span class="cx-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                  <span class="cx-text"><span class="cx-label">Email</span><span class="cx-value">siddique0203@gmail.com</span></span>
+                  <i class="fas fa-arrow-right cx-go" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="cx-row" href="tel:+8801756736045">
+                  <span class="cx-icon"><i class="fas fa-phone" aria-hidden="true"></i></span>
+                  <span class="cx-text"><span class="cx-label">Phone</span><span class="cx-value">+880 1756 736045</span></span>
+                  <i class="fas fa-arrow-right cx-go" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <div class="cx-row cx-static">
+                  <span class="cx-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+                  <span class="cx-text"><span class="cx-label">Location</span><span class="cx-value">Kuril, Dhaka, Bangladesh</span></span>
+                </div>
+              </li>
+            </ul>
+            <div class="cx-foot">
+              <a href="assets/Resume%20of%20Md%20Abu%20Bakar%20Siddique.pdf" class="btn cx-cv" id="downloadCVBtn" download="Resume of Md Abu Bakar Siddique.pdf">
+                <i class="fa-solid fa-download" aria-hidden="true"></i><span>Download CV</span>
+              </a>
+            </div>
+          </aside>
+
+          <div class="cx-form">
+            <h3 class="cx-form-title">Send a message</h3>
+            <form id="contactForm" action="send_email_smtp.php" method="POST">
+              <div class="cx-grid">
+                <div class="field"><input type="text" id="cf-name" name="name" placeholder=" " maxlength="100" autocomplete="name" required /><label for="cf-name">Your name</label></div>
+                <div class="field"><input type="email" id="cf-email" name="email" placeholder=" " maxlength="254" autocomplete="email" required /><label for="cf-email">Your email</label></div>
+              </div>
+              <div class="field"><input type="text" id="cf-subject" name="subject" placeholder=" " maxlength="150" required /><label for="cf-subject">Subject</label></div>
+              <div class="field"><textarea id="cf-message" name="message" rows="6" placeholder=" " maxlength="5000" required></textarea><label for="cf-message">Your message</label></div>
+              <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+              <button type="submit" class="btn btn-primary cx-send">
+                <span>Send Message</span>
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+              </button>
+              <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- QA project detail dialog -->
+    <dialog id="qaDialog" class="qa-dialog" aria-labelledby="qaTitle">
+      <button type="button" class="dlg-close" data-close aria-label="Close project details"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+      <div class="dlg-grid">
+        <div class="dlg-gallery" role="group" aria-roledescription="carousel" aria-label="Project screenshots">
+          <div class="dlg-phone"><img id="qaShot" src="" alt="" /></div>
+          <p class="dlg-caption" id="qaCaption" aria-live="polite"></p>
+          <div class="dlg-controls">
+            <button type="button" class="slider-btn" id="qaPrev" aria-label="Previous screenshot"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <div class="slider-dots" id="qaDots"></div>
+            <button type="button" class="slider-btn" id="qaNext" aria-label="Next screenshot"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="dlg-info">
+          <div class="qa-head">
+            <img class="qa-logo" id="qaLogo" src="" alt="" width="52" height="52" />
+            <div><h3 class="qa-name" id="qaTitle"></h3><p class="qa-meta" id="qaMeta"></p></div>
+          </div>
+          <span class="badge-qa badge-inline"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Professional QA Project</span>
+          <p id="qaDesc" class="qa-desc"></p>
+          <div class="store-block" id="qaStore"><p class="store-label">Get the app</p><ul class="store-links" id="qaLinks" aria-label="Application links"></ul></div>
+          <p class="qa-role"><span>My role</span>SQA Intern → SQA Engineer, EWN Bangladesh Ltd</p>
+          <h4 class="dlg-h">Key contributions</h4>
+          <ul class="contrib-list" id="qaContrib"></ul>
+          <h4 class="dlg-h">Skills applied</h4>
+          <ul class="tag-list" id="qaTags"></ul>
+          <p class="dlg-note">QA contributions only. I did not develop this application, and confidential client details are not shown.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <button type="button" class="to-top" id="backToTop" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="f-brand">
+            <a href="#home" class="f-mark" aria-label="Back to top"><img src="assets/abs.png" alt="ABS logo" /></a>
+            <h3>Md Abu Bakar Siddique</h3>
+            <p>Software Quality Assurance Engineer<br />Dhaka, Bangladesh</p>
+          </div>
+
+          <nav aria-labelledby="f-elsewhere">
+            <h4 class="f-label" id="f-elsewhere">Elsewhere</h4>
+            <ul class="f-links">
+              <li><a href="https://linkedin.com/in/siddique0203" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/siddique0203" target="_blank" rel="noopener">GitHub <small>siddique0203</small></a></li>
+              <li><a href="https://www.facebook.com/mdabubakar.siddique.1614" target="_blank" rel="noopener">Facebook <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://wa.me/8801756736045" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a></li>
+              <li><a href="mailto:siddique0203@gmail.com">Email</a></li>
+              <li><a href="assets/Resume%20of%20Md%20Abu%20Bakar%20Siddique.pdf" target="_blank" rel="noopener">CV <small>PDF</small></a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <h4 class="f-label">Now</h4>
+            <p class="f-now-tag">Since December 2026</p>
+            <p class="f-now">Software Quality Assurance Engineer at EWN Bangladesh Ltd</p>
+            <a href="#experience" class="f-more">View experience →</a>
+          </div>
+
+          <div>
+            <h4 class="f-label" id="f-theme">Theme</h4>
+            <ul class="f-links f-theme" aria-labelledby="f-theme">
+              <li><button type="button" data-theme-option="light">Light</button></li>
+              <li><button type="button" data-theme-option="dark">Dark</button></li>
+              <li><button type="button" data-theme-option="system">System</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 MD ABU BAKAR SIDDIQUE. All rights reserved.</p>
+          <a href="#home" class="f-top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="bug-swarm" aria-hidden="true"></div>
+
+    <!-- Achievement Photo Lightbox -->
+    <div class="lightbox" id="achievementLightbox" aria-hidden="true">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+      <button type="button" class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Previous photo">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div class="lightbox-stage">
+        <img src="" alt="" id="lightboxImage" />
+      </div>
+      <button type="button" class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Next photo">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <div class="lightbox-caption">
+        <span id="lightboxTitle"></span>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </div>
+    </div>
+
+    <script src="script.js?v=20261110" defer></script>
+  </body>
+</html>
